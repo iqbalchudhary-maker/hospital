@@ -1,65 +1,188 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+
+export default function Page() {
+  const [chatOpen, setChatOpen] = useState(false);
+  const [messages, setMessages] = useState<string[]>([]);
+  const [input, setInput] = useState("");
+
+  const sendMessage = () => {
+    if (!input) return;
+
+    const userMsg = "You: " + input;
+    let botReply = "AI: Please contact hospital reception for details.";
+
+    const text = input.toLowerCase();
+
+    if (text.includes("appointment"))
+      botReply = "AI: You can book an appointment using the form on this page.";
+    else if (text.includes("department"))
+      botReply =
+        "AI: We offer Cardiology, Neurology, Orthopedics, Pediatrics, Gynecology and Emergency.";
+    else if (text.includes("doctor"))
+      botReply = "AI: Our expert doctors are listed in the Doctors section.";
+    else if (text.includes("emergency"))
+      botReply = "AI: For emergency, call 03XX-XXXXXXX immediately.";
+
+    setMessages((prev) => [...prev, userMsg, botReply]);
+    setInput("");
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="font-sans text-gray-800">
+
+      {/* Emergency Strip */}
+      <div className="bg-red-600 text-white text-center py-2 text-sm font-semibold">
+        Emergency? Call Now: 03XX-XXXXXXX
+      </div>
+
+      {/* Right Navbar */}
+      <div className="fixed right-0 top-0 h-full w-52 bg-blue-900 text-white p-6 space-y-6 hidden md:block shadow-2xl">
+        <h2 className="text-2xl font-bold">Hospital</h2>
+        {["Home","About","Departments","Doctors","Appointment","Gallery","Contact"].map((item)=>(
+          <a key={item} href={"#"+item} className="block hover:text-yellow-300">
+            {item}
+          </a>
+        ))}
+      </div>
+
+      <div className="md:mr-52">
+
+        {/* HERO BANNER */}
+        <section
+          id="Home"
+          className="h-[90vh] flex items-center justify-center text-center text-white"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1576765607924-bfa9c6f2b8a2')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <div className="bg-black/60 p-10 rounded">
+            <h1 className="text-5xl font-bold mb-4">
+              24/7 Emergency & Expert Care
+            </h1>
+            <p className="mb-6">
+              Modern facilities, expert doctors and trusted healthcare services.
+            </p>
+            <div className="flex justify-center gap-4">
+              <button className="bg-blue-700 px-6 py-3 rounded">
+                Book Appointment
+              </button>
+              <button className="bg-red-600 px-6 py-3 rounded">
+                Emergency Call
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="About" className="py-20 text-center px-6">
+          <h2 className="text-4xl font-bold mb-8">About Our Hospital</h2>
+          <img
+            src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc"
+            className="mx-auto rounded shadow-lg mb-6"
+            alt="about"
+          />
+          <p className="max-w-3xl mx-auto">
+            We provide advanced healthcare services with modern equipment and
+            highly qualified doctors to ensure the best treatment.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </section>
+
+        {/* DEPARTMENTS */}
+        <section id="Departments" className="py-20 bg-gray-100">
+          <h2 className="text-4xl font-bold text-center mb-12">Departments</h2>
+          <div className="grid md:grid-cols-3 gap-10 px-10">
+            {["Cardiology","Neurology","Orthopedics","Pediatrics","Gynecology","Emergency"].map((dep)=>(
+              <div key={dep} className="bg-white rounded shadow-lg overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1538108149393-fbbd81895907"
+                  className="h-40 w-full object-cover"
+                  alt={dep}
+                />
+                <div className="p-6 text-center font-semibold">{dep}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* DOCTORS */}
+        <section id="Doctors" className="py-20 text-center">
+          <h2 className="text-4xl font-bold mb-12">Our Doctors</h2>
+          <div className="grid md:grid-cols-3 gap-10 px-10">
+            {[1,2,3].map((d)=>(
+              <div key={d} className="bg-white rounded shadow-lg p-6">
+                <img
+                  src="https://images.unsplash.com/photo-1607746882042-944635dfe10e"
+                  className="h-48 w-full object-cover rounded mb-4"
+                  alt="doctor"
+                />
+                <h3 className="font-bold">Dr. John Doe</h3>
+                <p>Specialist</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="Contact" className="py-20 text-center bg-gray-100">
+          <h2 className="text-4xl font-bold mb-8">Contact Us</h2>
+          <p>Address: Satellite Town Sargodha</p>
+          <p>Phone: 03XX-XXXXXXX</p>
+          <div className="mt-6">
+            <iframe
+              src="https://maps.google.com/maps?q=sargodha&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-72"
+            ></iframe>
+          </div>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="bg-blue-900 text-white text-center py-6">
+          © 2026 Hospital — Satellite Town Sargodha
+        </footer>
+      </div>
+
+      {/* WhatsApp */}
+      <a
+        href="https://wa.me/00933010637955"
+        target="_blank"
+        className="fixed bottom-4 left-4 bg-green-600 text-white px-4 py-3 rounded-full shadow-lg"
+      >
+        WhatsApp
+      </a>
+
+      {/* AI CHAT */}
+      <div className="fixed bottom-4 right-4">
+        {chatOpen && (
+          <div className="bg-white w-72 h-80 shadow-lg rounded p-3 flex flex-col">
+            <div className="flex-1 overflow-y-auto text-sm space-y-2">
+              {messages.map((msg, i) => (
+                <div key={i}>{msg}</div>
+              ))}
+            </div>
+            <div className="flex mt-2">
+              <input
+                className="border flex-1 p-1 text-sm"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+              />
+              <button onClick={sendMessage} className="bg-blue-700 text-white px-2">
+                Send
+              </button>
+            </div>
+          </div>
+        )}
+        <button
+          onClick={() => setChatOpen(!chatOpen)}
+          className="bg-blue-700 text-white px-4 py-2 rounded-full shadow-lg"
+        >
+          AI Help
+        </button>
+      </div>
     </div>
   );
 }
